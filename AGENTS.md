@@ -72,3 +72,6 @@
 - Сохраняй Android+Rust Gradle/Cargo сборку и [действующий CI](.github/workflows/android.yml). Не заменяй проект файлом-образцом: комплект v1.0 сохранён в [workflow-standard/](workflow-standard/README.md) как справочник, а **этот корневой AGENTS.md — активная инструкция**.
 - Фактический Android APK и результат на физическом Lenovo Y70 не выводятся из прохождения статического анализа. В отчётах разделять unit/Rust/Android CI, установку и проверку реальных действий на устройстве.
 - Для документальных изменений — Light с целевым L1, если риск не выше; для JNI/разрешений/изменения данных нужны негативные сценарии L2/L3. Debug APK ≠ подписанный пользовательским релизным ключом релиз.
+
+## CI efficiency baseline
+Follow the [Ventry CI efficiency standard](https://github.com/lolokeksu09/ventry-engineering-architecture/blob/main/docs/QUALITY-GATES.md#cicd-efficiency-standard-mandatory-for-architecture-audits). Cache compatible debug build task outputs, not test verdicts; preserve source/SQLite checks, Kotlin/Rust tests, lint, JNI APK verification, disposable signing, SBOM and OSV. Keep optional emulator scope and exact-build APK handoff; do not promote it to a required gate or change Pixel 5 configuration merely to copy Raschet. Compare cold/warm runs and actual coverage before claiming acceleration. Release workflow and signer unchanged.
