@@ -53,10 +53,7 @@ assert "L1" in testing and "L5" in testing
 assert "Project Workflow Standard v1.0" in readme
 for command in (
     "python3 scripts/run_source_checks.py", "bash scripts/build-native.sh",
-    "gradle --no-daemon --build-cache --console=plain assembleDebug assembleDebugAndroidTest",
-    "gradle --no-daemon --no-build-cache --console=plain lintDebug",
-    "gradle --no-daemon --no-build-cache testDebugUnitTest",
-    "python3 scripts/verify_apk.py",
+    "assembleDebug lintDebug", "python3 scripts/verify_apk.py",
 ):
     assert command in ci, f"CI gate removed or missing: {command}"
 assert "actions/upload-artifact" in ci

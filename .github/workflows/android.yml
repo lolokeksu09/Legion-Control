@@ -53,13 +53,14 @@ jobs:
       - name: Run shared source and SQLite checks
         run: python3 scripts/run_source_checks.py
       - name: Run pure Kotlin CSV and Russian plural regression tests
-        run: gradle --no-daemon --no-build-cache testDebugUnitTest
+        run: gradle --no-daemon testDebugUnitTest --no-build-cache
       - name: Test and compile real Rust backend for Android
         run: bash scripts/build-native.sh
       - name: Build Kotlin Android APK with native Rust library
-        run: gradle --no-daemon --build-cache --console=plain assembleDebug assembleDebugAndroidTest
-      - name: Run fresh Android lint
-        run: gradle --no-daemon --no-build-cache --console=plain lintDebug
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --build-cache --console=plain assembleDebug assembleDebugAndroidTest
+          gradle --no-daemon assembleDebug lintDebug assembleDebugAndroidTest --no-build-cache --console=plain
       - name: Validate Kotlin APK contains both Rust JNI libraries
         run: python3 scripts/verify_apk.py app/build/outputs/apk/debug/app-debug.apk
       - name: Reject unsigned release attempt when secrets are absent
