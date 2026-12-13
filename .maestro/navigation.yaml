@@ -1,0 +1,17 @@
+appId: dev.lolokeksu.legioncontrol
+name: Legion-Control offline navigation
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: deny
+- extendedWaitUntil:
+    visible:
+      id: ".*hub_tab_settings"
+    timeout: 35000
+- tapOn:
+    id: ".*hub_tab_settings"
+- assertVisible: "НАСТРОЙКИ И КОНТРОЛЬ"
+- tapOn:
+    id: ".*hub_tab_tools"
+- assertVisible: "СИСТЕМА"
